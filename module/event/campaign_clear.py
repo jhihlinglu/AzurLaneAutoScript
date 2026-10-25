@@ -62,8 +62,9 @@ class EventClear(EventBase):
                         f'Stage "{stage}" may not be unlocked yet. '
                         f'Use task "Event" to unlock it before using task "{task}"')
                     raise RequestHumanTakeover
-                else:
-                    raise
+                # Other ScriptEnd (e.g. StopCondition_MapAchievement reached) means
+                # this stage ended normally. Fall through to the stage_cleared check
+                # below instead of aborting the whole EventClear run.
 
             if task_ended_early:
                 # Save LastStage if any battles completed so we resume correctly
@@ -76,7 +77,11 @@ class EventClear(EventBase):
             # Reliable achievement signal: handle_map_stop() sets Scheduler_Enable=False
             # when triggered_map_stop() fires (stage truly achieved).
             # Emotion control keeps Enable=True (emotion handler re-enables before stopping).
-            stage_cleared = not self.config.Scheduler_Enable
+            # NOTE: self.campaign.config is a deepcopy of self.config, made fresh per stage
+            # in CampaignRun.load_campaign() (module/campaign/run.py). Mutations made deep
+            # inside the campaign (like handle_map_stop()) land on that copy and never sync
+            # back to self.config, so this must be read from self.campaign.config.
+            stage_cleared = not self.campaign.config.Scheduler_Enable
 
             if not stage_cleared:
                 # Stopped before achievement was confirmed (emotion control, oil stop, etc.)

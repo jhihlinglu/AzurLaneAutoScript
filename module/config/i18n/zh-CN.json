@@ -782,6 +782,7 @@
       "event_20260520_cn": "圣印前的同盟",
       "event_20260625_cn": "美梦巡演奇妙夜",
       "event_20260813_cn": "沉溺于星光之城",
+      "event_20260908_cn": "幽影迷城",
       "raid_20200624": "复刻特别演习埃塞克斯级",
       "raid_20210708": "复刻穿越彼方的水线",
       "raid_20220127": "演习神秘事件调查",
@@ -793,6 +794,7 @@
       "raid_20240328": "复刻从零开始的魔王讨伐之旅",
       "raid_20250116": "华裳巧展喜事长",
       "raid_20260212": "春宴怀玉香满庭",
+      "raid_20260827": "大人物的预告信",
       "war_archives_20180607_cn": "档案 墨染的钢铁之花",
       "war_archives_20180726_cn": "档案 光与影的鸢尾之华",
       "war_archives_20181020_en": "档案 努力希望和计划",
@@ -1295,6 +1297,7 @@
       "name": "EventClear.Event.name",
       "help": "EventClear.Event.help",
       "campaign_main": "campaign_main",
+      "event_20260908_cn": "幽影迷城",
       "event_20260813_cn": "沉溺于星光之城",
       "event_20260625_cn": "美梦巡演奇妙夜",
       "event_20260520_cn": "圣印前的同盟",
@@ -1391,7 +1394,10 @@
       "name": "成就目标",
       "help": "达成指定成就后跳至下一关",
       "100_percent_clear": "100_percent_clear",
-      "map_3_stars": "map_3_stars"
+      "map_3_stars": "map_3_stars",
+      "threat_safe_without_3_stars": "threat_safe_without_3_stars",
+      "threat_safe": "threat_safe",
+      "non_stop": "non_stop"
     },
     "LastStage": {
       "name": "上一个完成的关卡",
