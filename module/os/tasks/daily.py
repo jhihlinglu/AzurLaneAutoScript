@@ -75,11 +75,16 @@ class OpsiDaily(OSMap):
             # need to confirm that the animation has ended,
             # or it will click on MAP_GOTO_GLOBE
             self.zone_init()
-            self.os_finish_daily_mission()
+            finished = self.os_finish_daily_mission()
             if self.is_in_opsi_explore():
                 self.os_port_mission()
                 break
             if success:
+                break
+            # [patch] os_daily dead loop guard
+            if not finished:
+                logger.warning('Unable to accept more missions and no mission can be finished, '
+                               'stop OpsiDaily to avoid infinite loop')
                 break
 
         self.config.task_delay(server_update=True)
